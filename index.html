@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUELIX</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090b12;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding: 25px 18px;
+}
+.app {
+  max-width: 430px;
+  margin: auto;
+}
+.logo {
+  text-align: center;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  margin: 35px 0 5px;
+}
+.logo span { color: #a855f7; }
+.subtitle {
+  text-align: center;
+  color: #85899a;
+  margin-bottom: 35px;
+}
+.card {
+  background: #151925;
+  border: 1px solid #292f40;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+h2 { font-size: 19px; margin-top: 0; }
+p { color: #9299ad; font-size: 14px; }
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #9333ea;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+input {
+  width: 100%;
+  padding: 15px;
+  background: #090b12;
+  color: white;
+  border: 1px solid #373d50;
+  border-radius: 12px;
+  font-size: 18px;
+  text-align: center;
+  margin-top: 8px;
+}
+.games {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.game {
+  background: #202638;
+  padding: 18px 8px;
+  border-radius: 13px;
+  text-align: center;
+  font-weight: bold;
+}
+.game small {
+  display: block;
+  color: #9299ad;
+  margin-top: 7px;
+  font-weight: normal;
+}
+.footer {
+  text-align: center;
+  color: #62697c;
+  font-size: 12px;
+  margin-top: 35px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="logo">DUE<span>LIX</span></div>
+  <div class="subtitle">YOUR DUEL. YOUR RULES.</div>
+
+  <div class="card">
+    <h2>⚔️ Создать дуэль</h2>
+    <p>Создай комнату и пригласи друга.</p>
+    <button onclick="createRoom()">Создать комнату</button>
+    <div id="room"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔑 Войти в комнату</h2>
+    <input id="code" maxlength="4" placeholder="4-значный код">
+    <button onclick="joinRoom()">Войти</button>
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>🎮 Мини-игры</h2>
+    <div class="games">
+      <div class="game">⚡ Reaction<small>Реакция</small></div>
+      <div class="game">👆 Clicker<small>Клики</small></div>
+      <div class="game">⏱️ Time<small>Чувство времени</small></div>
+      <div class="game">✊ RPS<small>Камень, ножницы, бумага</small></div>
+    </div>
+  </div>
+
+  <div class="footer">DUELIX © 2026</div>
+</div>
+
+<script>
+function createRoom() {
+  const code = String(Math.floor(1000 + Math.random() * 9000));
+  document.getElementById("room").innerHTML =
+    "<p>Твой код комнаты:</p><h2 style='text-align:center;font-size:32px;letter-spacing:8px'>" + code + "</h2>";
+}
+
+function joinRoom() {
+  const code = document.getElementById("code").value;
+  const result = document.getElementById("result");
+  if (!/^[0-9]{4}$/.test(code)) {
+    result.innerHTML = "<p>Введи правильный 4-значный код.</p>";
+  } else {
+    result.innerHTML = "<p>Код принят! Подключение онлайн появится на следующем этапе.</p>";
+  }
+}
+</script>
+</body>
+</html>
